@@ -372,7 +372,7 @@ function LojaEspecificaConteudo({ params }: { params: Promise<{ id: string }> })
 					</div>
 				)}
 
-				{(verTodasAvaliacoes || avaliacoes.length === 0) && estaLogado && (
+				{(verTodasAvaliacoes || avaliacoes.length === 0) && estaLogado && !isDono && (
 					<div className="flex justify-center mb-10">
 						<button
 							type="button"
