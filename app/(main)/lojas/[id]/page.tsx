@@ -4,6 +4,7 @@ import { Suspense, use, useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CardProduto from "@/app/components/CardProduto";
+import { API_URL } from "@/lib/config";
 import { readSession } from "@/lib/session";
 import { useRouter } from "next/navigation";
 import ModalAdicionarProduto from "@/app/components/ModalAdicionarProduto";
@@ -62,6 +63,52 @@ function useDragScroll() {
 			onMouseLeave: encerrar,
 		},
 	};
+}
+
+function resolverFotoPerfil(url?: string | null): string | null {
+	if (!url || !url.trim()) return null;
+	try {
+		const parsed = new URL(url.trim(), `${API_URL}/`);
+		return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : null;
+	} catch {
+		return null;
+	}
+}
+
+function AvatarAutor({ src, nome }: { src?: string | null; nome: string }) {
+	const [falhou, setFalhou] = useState(false);
+	const fotoUrl = resolverFotoPerfil(src);
+	const iniciais =
+		nome
+			.trim()
+			.split(/\s+/)
+			.slice(0, 2)
+			.map((parte) => parte[0])
+			.join("")
+			.toUpperCase() || "?";
+
+	if (fotoUrl && !falhou) {
+		return (
+			<Image
+				src={fotoUrl}
+				alt={nome}
+				fill
+				className="object-cover"
+				unoptimized
+				onError={() => setFalhou(true)}
+			/>
+		);
+	}
+
+	return (
+		<span
+			role="img"
+			aria-label={`Avatar de ${nome}`}
+			className="w-full h-full flex items-center justify-center bg-[#6A38F3] text-white text-5xl font-semibold select-none"
+		>
+			{iniciais}
+		</span>
+	);
 }
 
 function Estrela({ tipo }: { tipo: "cheia" | "meia" | "vazia" }) {
@@ -369,13 +416,7 @@ function LojaEspecificaConteudo({ params }: { params: Promise<{ id: string }> })
 									}`}
 								>
 									<div className="w-40 h-40 relative rounded-full overflow-hidden flex-shrink-0 bg-gray-300">
-										<Image
-											src={avaliacao.usuario?.fotoPerfilUrl || "/stock-profile/avatar-reference.svg"}
-											alt={nomeAutor}
-											fill
-											className="object-cover"
-											unoptimized
-										/>
+										<AvatarAutor src={avaliacao.usuario?.fotoPerfilUrl} nome={nomeAutor} />
 									</div>
 
 									<div className="flex-1">
