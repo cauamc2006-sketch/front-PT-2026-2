@@ -59,19 +59,25 @@ export default function ModalEditarLoja({
   const [enviando, setEnviando] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+  const [estadoAnterior, setEstadoAnterior] = useState({ isOpen, loja });
 
   const fotoPerfilRef = useRef<HTMLInputElement | null>(null);
   const logoSvgRef = useRef<HTMLInputElement | null>(null);
   const bannerRef = useRef<HTMLInputElement | null>(null);
 
-  // Sincroniza nome, categorias e limpa erros ao abrir o modal
+  if (estadoAnterior.isOpen !== isOpen || estadoAnterior.loja !== loja) {
+    setEstadoAnterior({ isOpen, loja });
+    if (isOpen) {
+      setNome(loja.nome);
+      setErro(null);
+      setCategoriasAbertas(false);
+      setCategoriaSelecionada(null);
+    }
+  }
+
   useEffect(() => {
     if (!isOpen) return;
     let ativo = true;
-    setNome(loja.nome);
-    setErro(null);
-    setCategoriasAbertas(false);
-    setCategoriaSelecionada(null);
 
     categoriasApi
       .listar()
