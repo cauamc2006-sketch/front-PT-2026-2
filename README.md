@@ -1,22 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# STOCK.IO — Frontend
 
-## Getting Started
+Interface web da STOCK.IO, projeto do Grupo 1 da CJR. O frontend usa Next.js e React e consome a API da STOCK.IO para exibir lojas, produtos, categorias, comentários e avaliações, além de oferecer cadastro e login.
 
-First, run the development server:
+## Colaboradores
+
+- Caua Mendes Coelho (`cauamc2006-sketch`)
+- Igor Dantas Araújo (`IgorDARAUJO`)
+- Lucas Nunes (`lucastnunes06`)
+- Matheus Moretti Soares (`Boynic3`)
+
+## Como rodar localmente
+
+### 1. Preparar o backend
+
+Siga o [README do backend](https://github.com/cauamc2006-sketch/back-PT-2026-2#readme) para configurar o PostgreSQL, aplicar as migrações e iniciar a API. O mesmo guia explica como carregar dados de exemplo para explorar o catálogo.
+
+Deixe o backend rodando em `http://localhost:3001` enquanto usa o frontend.
+
+### 2. Instalar as dependências do frontend
+
+Com Node.js e npm instalados, rode o comando abaixo na raiz deste repositório.
+
+```bash
+npm ci
+```
+
+### 3. Configurar a URL da API
+
+O frontend usa `http://localhost:3001` por padrão. Se o backend estiver em outro endereço, crie um arquivo `.env.local` na raiz do frontend e defina a URL da API. Por exemplo, para usar a porta 3002:
+
+```dotenv
+NEXT_PUBLIC_API_URL=http://localhost:3002
+```
+
+Se o frontend já estiver rodando quando você alterar o arquivo, reinicie o servidor de desenvolvimento.
+
+### 4. Iniciar o frontend
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000). Com a API em execução, abra a página de lojas ou produtos para verificar a conexão. Se você carregou os dados de exemplo, o catálogo já deve exibir itens. Para testar cadastro e login, crie uma conta pela interface.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Recursos do Next.js
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
