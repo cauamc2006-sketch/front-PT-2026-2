@@ -41,7 +41,7 @@ Se o frontend já estiver rodando quando você alterar o arquivo, reinicie o ser
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3001). Com a API em execução, abra a página de lojas ou produtos para verificar a conexão. Se você carregou os dados de exemplo, o catálogo já deve exibir itens. Para testar cadastro e login, crie uma conta pela interface.
+Abra [http://localhost:3001](http://localhost:3001). Com a API em execução, abra a página de lojas ou produtos para verificar a conexão. Se você carregou os dados de exemplo, o catálogo já deve exibir itens. Para testar cadastro e login, crie uma conta pela interface.
 
 ## Recursos do Next.js
 
